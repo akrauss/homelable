@@ -1,9 +1,9 @@
-import { Network, RadioTower, Server, HardDrive, Wifi, ArrowRight, Clock } from 'lucide-react'
+import { Network, RadioTower, Server, HardDrive, Shield, Wifi, ArrowRight, Clock } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { brandIconUrl } from '@/utils/nodeIcons'
 
-export type ImportSourceKey = 'zigbee' | 'zwave' | 'proxmox' | 'unraid' | 'unifi'
+export type ImportSourceKey = 'zigbee' | 'zwave' | 'proxmox' | 'unraid' | 'unifi' | 'fortigate'
 
 interface ImportSourceModalProps {
   open: boolean
@@ -83,6 +83,16 @@ const SOURCES: ImportSource[] = [
     duration: '~20 s',
     imports: ['Gateways', 'Switches', 'APs', 'Clients'],
   },
+  {
+    key: 'fortigate',
+    label: 'FortiGate',
+    brandSlug: 'fortinet',
+    fallbackIcon: Shield,
+    accent: '#e22828',
+    description: 'Compares devices detected by FortiGate with your Device Inventory.',
+    duration: 'Preview',
+    imports: ['Devices', 'VLANs', 'Switch ports', 'Wi-Fi'],
+  },
 ]
 
 /**
@@ -95,7 +105,7 @@ export function ImportSourceModal({ open, onClose, onPick }: ImportSourceModalPr
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       {/* The dialog primitive pins `sm:max-w-sm`, and a variant utility outranks
           every plain `max-w-*` class — only an inline width actually widens it,
-          and five tiles need the room. */}
+          and the source grid needs the room. */}
       <DialogContent
         className="bg-popover border-border max-h-[85vh] flex flex-col"
         style={{ maxWidth: 'min(1120px, calc(100vw - 3rem))' }}
@@ -103,13 +113,12 @@ export function ImportSourceModal({ open, onClose, onPick }: ImportSourceModalPr
         <DialogHeader>
           <DialogTitle className="text-foreground">Import from…</DialogTitle>
           <DialogDescription>
-            Pick a source to pull devices from. Everything lands in the Device Inventory first — nothing
-            touches the canvas until you approve it.
+            Pick a source to preview or import its devices.
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto min-h-0 py-2">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {SOURCES.map((source) => (
               <ImportSourceTile key={source.key} source={source} onPick={() => onPick(source.key)} />
             ))}

@@ -715,6 +715,33 @@ export interface UnifiImportResult {
   client_count: number
 }
 
+export interface FortigatePreviewEntry {
+  mac: string
+  ip: string | null
+  hostname: string | null
+  vendor: string | null
+  os: string | null
+  interface: string | null
+  vlan: number | null
+  switch_port: string | null
+  ssid: string | null
+  last_seen: number | null
+  online: boolean | null
+  status: 'new' | 'matched' | 'conflict'
+  inventory_id: string | null
+  inventory_name: string | null
+  conflicts: ('source_mac' | 'inventory_mac' | 'source_ip' | 'inventory_ip')[]
+}
+
+export interface FortigatePreview {
+  entries: FortigatePreviewEntry[]
+  skipped: number
+}
+
+export const fortigateApi = {
+  preview: () => api.get<FortigatePreview>('/fortigate/preview'),
+}
+
 export const unifiApi = {
   // `counts` holds a row count per source queried, so the import UI can show
   // what a box would pull in before it is ticked.

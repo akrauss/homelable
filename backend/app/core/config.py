@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
+from pydantic import AliasChoices, BaseModel, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger(__name__)
@@ -346,6 +346,11 @@ class Settings(BaseSettings):
     unifi_import_infrastructure: bool = True
     unifi_import_known_clients: bool = False
     unifi_import_active_clients: bool = False
+
+    fortigate_url: str = ""
+    fortigate_api_token: SecretStr = SecretStr("")
+    fortigate_vdom: str = "root"
+    fortigate_ca_bundle: str = ""
 
     def _unifi_target(self) -> tuple[str, int | None]:
         """(host, port) from UNIFI_URL, else UNIFI_HOST; port is None when unset.

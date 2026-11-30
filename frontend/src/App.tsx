@@ -31,6 +31,7 @@ import { ZigbeeImportModal } from '@/components/zigbee/ZigbeeImportModal'
 import { ZwaveImportModal } from '@/components/zwave/ZwaveImportModal'
 import { ProxmoxImportModal } from '@/components/proxmox/ProxmoxImportModal'
 import { UnraidImportModal } from '@/components/unraid/UnraidImportModal'
+import { FortigatePreviewModal } from '@/components/fortigate/FortigatePreviewModal'
 import { UnifiImportModal } from '@/components/unifi/UnifiImportModal'
 import { ImportSourceModal, type ImportSourceKey } from '@/components/modals/ImportSourceModal'
 import { GroupRectModal, type GroupRectFormData } from '@/components/modals/GroupRectModal'
@@ -168,6 +169,7 @@ export default function App() {
   const [proxmoxImportOpen, setProxmoxImportOpen] = useState(false)
   const [unraidImportOpen, setUnraidImportOpen] = useState(false)
   const [unifiImportOpen, setUnifiImportOpen] = useState(false)
+  const [fortigatePreviewOpen, setFortigatePreviewOpen] = useState(false)
   const [importPickerOpen, setImportPickerOpen] = useState(false)
 
   // Declare handleSave before the Ctrl+S effect so it is in scope.
@@ -380,7 +382,8 @@ export default function App() {
     else if (source === 'zwave') setZwaveImportOpen(true)
     else if (source === 'proxmox') setProxmoxImportOpen(true)
     else if (source === 'unraid') setUnraidImportOpen(true)
-    else setUnifiImportOpen(true)
+    else if (source === 'unifi') setUnifiImportOpen(true)
+    else setFortigatePreviewOpen(true)
   }, [])
 
   // Bridge the Getting Started tour steps to the App's modal controls. The overlay
@@ -1460,6 +1463,10 @@ export default function App() {
             // so land the user on what it just created.
             onInventoryImported={() => openInventoryModal()}
           />
+        )}
+
+        {!STANDALONE && fortigatePreviewOpen && (
+          <FortigatePreviewModal onClose={() => setFortigatePreviewOpen(false)} />
         )}
 
         {!STANDALONE && (

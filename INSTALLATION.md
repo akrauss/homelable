@@ -419,6 +419,28 @@ STATUS_CHECKER_INTERVAL=60
 # STATUS_CHECKER_ENABLED=false
 ```
 
+### FortiGate inventory preview
+
+Create a read-only REST API administrator on the FortiGate and restrict its
+trusted host to the IP the Homelable backend connects from. Set these variables
+in the backend environment:
+
+```env
+FORTIGATE_URL=https://fortigate.example
+FORTIGATE_API_TOKEN=<FortiOS REST API token>
+FORTIGATE_VDOM=root
+```
+
+For a private CA, set `FORTIGATE_CA_BUNDLE` to the CA PEM path, as seen by the
+backend. Mount the PEM into the backend container when using Docker. Use a URL
+whose host matches the FortiGate certificate and include the management port if
+it differs from 443.
+
+After restarting the backend, open **Import from… → FortiGate → Load Preview**.
+The preview shows new assets, MAC matches, and address conflicts. It reads the
+FortiGate inventory and compares it with your existing Device Inventory without
+writing inventory or canvas changes.
+
 ### OpenID Connect (optional)
 
 OIDC is an exclusive alternative to the local password. Existing installs stay
